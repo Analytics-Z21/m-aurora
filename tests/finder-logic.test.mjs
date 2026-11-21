@@ -50,7 +50,7 @@ test('the study counts for a couple only', () => {
   assert.equal(a('couple').fits, true);
   assert.equal(a('couple').issue, '');
   assert.equal(a('family').issue, 'Too small for family with kids');
-  assert.equal(a('multi').issue, 'Too small for 3 generations');
+  assert.equal(a('multi').issue, 'Too small for a big family');
   assert.equal(a('me').fits, true);
   // a couple asking for a home-office corner: the study is the office, A still fits
   assert.equal(F.evaluate({ household: 'couple', must: { office: true } }).find(x => x.id === 'A').fits, true);
@@ -62,7 +62,7 @@ test('just me, under RM 1,500 -> best A, alt B', () => {
   assert.equal(r.runner.id, 'B');
 });
 
-test('3 generations, RM 2,200-2,500 -> closest above budget E, alt D', () => {
+test('Big family (4 rooms), RM 2,200-2,500 -> closest above budget E, alt D', () => {
   const r = F.match({ household: 'multi', bracket: 'b3', must: {} });
   assert.equal(r.best.id, 'E');
   assert.equal(r.bestTag, 'closest_above_budget');

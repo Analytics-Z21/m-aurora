@@ -40,7 +40,7 @@
     { key: 'me',     label: 'Just me',            minBeds: 1 },
     { key: 'couple', label: 'Couple',             minBeds: 2, studyCounts: true },  // the +1 study is their 2nd room
     { key: 'family', label: 'Family with kids',   minBeds: 3 },
-    { key: 'multi',  label: '3 generations',      minBeds: 4 },
+    { key: 'multi',  label: 'Big family (4 rooms)', minBeds: 4 },
     { key: 'invest', label: 'Buying to rent out', minBeds: 1 }
   ];
   // Cut-offs chosen so each bracket separates the types. Re-check if LOAN changes.
@@ -72,7 +72,7 @@
     var max = br ? br.max : Infinity;
     return UNITS.map(function (u) {
       var m = monthly(u.price), issues = [];
-      if (rooms(u, hh) < need) issues.push(answers.household === 'multi' ? 'Too small for 3 generations' : 'Too small for ' + (hh ? hh.label.toLowerCase() : 'you'));
+      if (rooms(u, hh) < need) issues.push(answers.household === 'multi' ? 'Too small for a big family' : 'Too small for ' + (hh ? hh.label.toLowerCase() : 'you'));
       else {
         if (must.balcony && !u.balcony) issues.push('No balcony');
         if (must.bath3 && u.bath < 3) issues.push('No 3rd bathroom');
