@@ -2367,20 +2367,21 @@ html.clean .promo-prizes,html.clean .pz-lb{display:none!important}
   #ld .promo-prizes{margin:0 0 14px}   /* board 18; 14 gives the one-layout drawer a few px of room above the iPhone screen edge */
 }
 /* the banner */
-.pz-lb{position:fixed;inset:0;z-index:1250;background:rgba(11,16,42,.6);flex-direction:column;align-items:center;padding-top:12px;overflow:hidden;
+.pz-lb{position:fixed;inset:0;z-index:1250;background:rgba(11,16,42,.6);flex-direction:column;align-items:center;padding:12px 0;overflow:hidden;
   opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s linear .2s}
 html.promo-on .pz-lb{display:flex}
 .pz-lb.on{opacity:1;visibility:visible;transition:opacity .2s,visibility 0s}
-.pz-box{position:relative;width:min(366px,calc(100vw - 24px),calc((100vh - 100px)*880/1246));width:min(366px,calc(100vw - 24px),calc((100dvh - 100px)*880/1246))}
+.pz-box{position:relative;margin:auto 0;width:min(366px,calc(100vw - 24px),calc((100vh - 100px)*880/1246));width:min(366px,calc(100vw - 24px),calc((100dvh - 100px)*880/1246))}
 .pz-img{display:block;width:100%;height:auto;aspect-ratio:880/1246;background:#EDE7DA;box-shadow:0 24px 60px rgba(0,0,0,.5)}
 .pz-img:not([src]){visibility:hidden}
 .pz-x{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;background:rgba(11,16,42,.72);color:#fff;display:flex;align-items:center;justify-content:center;touch-action:manipulation}
 .pz-back{display:block;box-sizing:border-box;width:100%;height:48px;margin-top:16px;padding:0 16px;border:1.5px solid rgba(254,252,247,.7);border-radius:0;background:#151B3B;color:#fff;font:700 15px/1 var(--fb);touch-action:manipulation}   /* solid: the drawer's orange button sits behind it on phones */
 .pz-x:focus-visible,.pz-back:focus-visible{outline:2px solid #fff;outline-offset:3px}
 @media(min-width:1024px){
-  .pz-lb{padding-top:30px}
+  .pz-lb{padding:30px 0}
   .pz-box{width:min(551px,calc((100vh - 124px)*880/1246));width:min(551px,calc((100dvh - 124px)*880/1246))}
 }
+/* auto margins centre the poster and its button in the screen (15 Dec, was pinned to the top); they never clip the top when the screen is short */
 @media(prefers-reduced-motion:reduce){.pz-lb{transition:none}}
 </style>
 <noscript><style>.dawn-bg:not(.in){background-image:url('_view.webp')!important}</style></noscript>
