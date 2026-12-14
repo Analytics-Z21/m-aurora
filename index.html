@@ -224,6 +224,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "yjbcsxz8bt");
 </script>
+<!-- PROMO (14 Dec 2026): the Mah Sing book-and-win offer shows only while html.promo-on is set. It ends 31 Dec 2026 23:59:59 MYT:
+     after that every promo element stays hidden (CSS reads html.promo-on) and the pop-up never opens. On preview hosts
+     (.pages.dev, localhost, 127.*) ?promo_expired=1 keeps it off for QA. The host test is repeated here because IS_PREVIEW
+     is defined much later in the page. -->
+<script>(function(){try{var pv=/\.pages\.dev$|^localhost$|^127\./.test(location.hostname);
+if(Date.now()<Date.parse('2026-12-31T23:59:59+08:00')&&!(pv&&/[?&]promo_expired=1(&|$)/.test(location.search)))document.documentElement.classList.add('promo-on');}catch(e){}})();</script>
 <style>
 /* SERIF: Boska (Indian Type Foundry, Fontshare licence, free for commercial use), self-hosted and
    subset to Latin. Headlines (h1, h2) in Boska Medium (Justin, 2026-10-07: "try headline use Boska Medium");
@@ -2243,6 +2249,92 @@ html.o9-lock .sticky,html.o9-lock .to-top,html.o9-lock .ct{display:none!importan
 .ld-pair img{width:36px;height:40px;object-fit:contain}
 .fq-o,.o9c-add,.o9b-t,.o9-view,.ct-s,.ct-go,.fq-go,.fq-backb,.o9f-idle{touch-action:manipulation}
 html.clean .fq,html.clean .cs,html.clean .ct{display:none!important}
+/* ===== PROMO (14 Dec 2026): book-and-win offer. AUR-1 offer line (hero card on desktop, strip in the layout panel on every
+   screen) and POP-C (floating pill + pop-up). Every hook is hidden unless html.promo-on is set (head script, ends 31 Dec 2026). ===== */
+.promo-hero-card,.promo-strip,.promo-pill,.promo-bd,.promo-dlg{display:none}
+.promo-gift{flex:none;display:block}
+.promo-hero-card p,.promo-strip p{margin:0}
+.promo-tc{font-weight:600;color:#fff}
+.promo-strip{align-items:flex-start;gap:12px;padding:12px 14px;background:rgba(246,201,216,.12);border:1px solid rgba(246,201,216,.4);color:#F6C9D8;font:400 13.5px/1.45 var(--fb);text-align:left}
+.promo-strip p{color:#fff}
+.promo-strip strong,.promo-hero-card strong{color:#F6C9D8;font-weight:700}
+.promo-strip .promo-gift{width:26px;height:26px}
+html.promo-on .promo-strip{display:flex}
+.promo-hero-card{align-items:center;gap:14px;max-width:520px;margin-top:22px;padding:14px 18px;background:rgba(11,16,42,.72);border:1px solid rgba(246,201,216,.45);color:#F6C9D8;font:400 14px/1.45 var(--fb);text-align:left}
+.promo-hero-card p{color:#fff}
+.promo-hero-card .promo-gift{width:26px;height:26px}
+@media(min-width:1024px){html.promo-on .promo-hero-card{display:flex}
+  /* the card makes the hero copy about 133 px taller; the bottom padding gives that room back so the hero keeps its height and the slide caption stays on the first screen */
+  html.promo-on .hero-body{padding-bottom:28px}}
+/* floating pill: phones show it with the sticky bar, beside the to-top arrow; desktop shows it from load, held while it would sit on .hero-inner */
+.promo-pill{position:fixed;left:16px;bottom:calc(84px + var(--safe));z-index:998;height:44px;padding:0 16px 0 12px;border:1.5px solid #F6C9D8;border-radius:22px;
+  background:#151B3B;color:#fff;align-items:center;gap:8px;font:700 14px/1.2 var(--fb);text-align:left;white-space:nowrap;
+  box-shadow:0 6px 18px rgba(0,0,0,.35);opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .25s,transform .25s;touch-action:manipulation}
+html.promo-on .promo-pill{display:inline-flex}
+.promo-pill .promo-gift{width:22px;height:22px;color:#F6C9D8}
+.promo-pill .pp-txt{display:flex;flex-direction:column;gap:2px}
+.promo-pill .pp-l2{display:none}
+.sticky.on~.promo-pill{opacity:1;pointer-events:auto;transform:translateY(0)}
+.promo-pill.hold,.sticky.hold~.promo-pill,#ld.open~.promo-pill,html.promo-open .promo-pill,html.o9-lock .promo-pill,body.mm-open .promo-pill,html.clean .promo-pill{opacity:0!important;pointer-events:none!important}
+@media(min-width:1024px){
+  .promo-pill{height:60px;padding:0 22px 0 16px;border-radius:30px;gap:12px;left:24px;bottom:24px;box-shadow:0 8px 24px rgba(0,0,0,.4);opacity:1;pointer-events:auto;transform:none}
+  .promo-pill .promo-gift{width:26px;height:26px}
+  .promo-pill .pp-l1{font-size:15px;font-weight:700}
+  .promo-pill .pp-l2{display:block;font-size:12.5px;font-weight:500;color:#E4E7F4}
+}
+/* pop-up: phones and tablets = one card (offer crop, three fields, button, consent); desktop = poster left, form right */
+.promo-bd{position:fixed;inset:0;z-index:1199;background:rgba(11,16,42,.6);opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s linear .2s}
+.promo-bd.on{opacity:1;visibility:visible;transition:opacity .2s,visibility 0s}
+.promo-dlg{position:fixed;inset:0;z-index:1200;align-items:center;justify-content:center;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s linear .2s}
+.promo-dlg.on{opacity:1;visibility:visible;transition:opacity .2s,visibility 0s}
+html.promo-on .promo-bd,html.promo-on .promo-dlg{display:block}
+html.promo-on .promo-dlg{display:flex}
+html.clean .promo-bd,html.clean .promo-dlg{display:none!important}
+.promo-card{position:relative;width:min(366px,calc(100vw - 24px));max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow-y:auto;-webkit-overflow-scrolling:touch;
+  background:#FEFCF7;color:#151B3B;box-shadow:0 24px 60px rgba(0,0,0,.45);text-align:left}
+.promo-dlg.on .promo-card{pointer-events:auto}
+.promo-img{display:block;background:#EDE7DA;object-fit:cover}
+.promo-img:not([src]){visibility:hidden}
+.promo-img-m{width:100%;height:auto;aspect-ratio:732/618}
+.promo-img-d{display:none}
+.promo-x{position:absolute;top:6px;right:6px;z-index:3;width:44px;height:44px;border-radius:50%;background:rgba(11,16,42,.7);color:#fff;display:flex;align-items:center;justify-content:center;touch-action:manipulation}
+.promo-x svg{width:18px;height:18px}
+.promo-main{padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.promo-main h3,.promo-body{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.promo-form{display:flex;flex-direction:column;gap:6px}
+.promo-fields{display:flex;flex-direction:column;gap:6px}
+.promo-form .field{margin:0;display:flex;flex-direction:column;gap:4px}
+.promo-form .f-label{margin:0;font:700 11px/1.5 var(--fb);letter-spacing:1.4px;text-transform:uppercase;color:#151B3B}
+.promo-form .f-input{height:44px;min-height:0;padding:0 12px;border:1.5px solid #C9CCDA;border-radius:8px;background:#fff;color:#151B3B;font:500 16px/1.4 var(--fb)}
+.promo-form .f-input::placeholder{color:#7D8299}
+.promo-form .form-err{margin:0;color:#B4372A}
+.promo-form .btn{width:100%;height:48px;min-height:0;margin-top:4px;padding:0 16px;border-radius:0;background:#EE6A1F;color:#0B102A;font-size:15px;box-shadow:none;touch-action:manipulation}
+.promo-form .btn:hover{background:#F27A33;color:#0B102A;transform:none}
+.promo-form .btn[disabled]{opacity:.7;cursor:default}
+.promo-consent{margin:2px 0 0;font:400 11.5px/1.4 var(--fb);color:#4B5070;text-align:center}
+.promo-consent a{color:#2D51B1;font-weight:600;text-decoration:underline}
+.promo-cd{display:none}
+@media(min-width:1024px){
+  .promo-card{width:min(920px,calc(100vw - 48px));max-height:none;overflow:visible;display:grid;grid-template-columns:auto minmax(0,1fr)}
+  .promo-img-m{display:none}
+  .promo-img-d{display:block;width:auto;height:min(623px,calc(100vh - 48px));aspect-ratio:880/1246}
+  .promo-x{top:40px;right:40px;background:#E6EBEA;color:#151B3B}
+  .promo-main{padding:40px 40px 36px;gap:16px;max-height:calc(100vh - 48px);overflow-y:auto}
+  .promo-main h3,.promo-body{position:static;width:auto;height:auto;margin:0;overflow:visible;clip:auto;white-space:normal}
+  .promo-main h3{font:700 34px/1.1 var(--fd);color:#151B3B;padding-right:60px;text-wrap:wrap}
+  .promo-body{font:400 16px/1.5 var(--fb);color:#151B3B}
+  .promo-form{gap:16px}
+  .promo-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .promo-fields .field-wide{grid-column:1/-1}
+  .promo-form .field{gap:7px}
+  .promo-form .f-label{letter-spacing:1.6px}
+  .promo-form .f-input{height:48px;padding:0 14px;border-radius:10px}
+  .promo-form .btn{height:54px;margin-top:0}
+  .promo-consent{margin:0;font-size:12px;line-height:1.5;text-align:left}
+  .promo-cm{display:none}
+  .promo-cd{display:inline}
+}
+@media(prefers-reduced-motion:reduce){.promo-pill,.promo-bd,.promo-dlg{transition:none}}
 </style>
 <noscript><style>.dawn-bg:not(.in){background-image:url('_view.webp')!important}</style></noscript>
 </head>
@@ -2353,6 +2445,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
         <div class="hero-ctas">
           <button type="button" class="btn btn-p" data-open-lead="hero" data-cta-id="hero_register">Get Price List Now</button>
+        </div>
+        <!-- PROMO (14 Dec 2026, AUR-1): the book-and-win offer under the hero ask, desktop only (1024 px and up). Phones keep the hero as it is;
+             the layout panel strip carries the offer on every screen. Hidden unless html.promo-on. -->
+        <div class="promo-hero-card">
+          <svg class="promo-gift" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="5"/><path d="M5 13v8h14v-8"/><path d="M12 8v13"/><path d="M12 8c-2-4-6-4-6-1.5S9 8 12 8zM12 8c2-4 6-4 6-1.5S15 8 12 8z"/></svg>
+          <p><strong>Enquire now &amp; stand a chance to win!</strong> Request your unit price today and book a unit by 31 Dec 2026 for a chance to win exciting home appliances. Total prizes worth up to RM20,000. <!-- PROMO-TNC: link Mah Sing's promotion T&C here once received --><span class="promo-tc">T&amp;C apply.</span></p>
         </div>
         <!-- 20 Oct 2026 (Justin): the hero trust line removed -->
       </div>
@@ -2522,6 +2620,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div><b class="num" id="uBed">1+1</b><span>Bedroom</span></div>
           <div><b class="num" id="uBath">1</b><span>Bathroom</span></div>
           <div><b class="num" id="uSize">556</b><span>Sq ft</span></div>
+        </div>
+        <!-- PROMO (14 Dec 2026, AUR-1): the offer line in the price panel, all screens. Hidden unless html.promo-on. -->
+        <div class="promo-strip">
+          <svg class="promo-gift" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="5"/><path d="M5 13v8h14v-8"/><path d="M12 8v13"/><path d="M12 8c-2-4-6-4-6-1.5S9 8 12 8zM12 8c2-4 6-4 6-1.5S15 8 12 8z"/></svg>
+          <p><strong>Enquire now &amp; stand a chance to win!</strong> Request your unit price today and book a unit by 31 Dec 2026 for a chance to win exciting home appliances. Total prizes worth up to RM20,000. <!-- PROMO-TNC: link Mah Sing's promotion T&C here once received --><span class="promo-tc">T&amp;C apply.</span></p>
         </div>
         <ul class="o9-ticks">
           <li>Price after current rebates</li>
@@ -2944,6 +3047,42 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </aside>
 
+<!-- PROMO (14 Dec 2026, POP-C): the offer pop-up. Opens on a pill tap, and once a session by itself (second layout pick, or 30 s in the layouts).
+     One DOM for both shapes; the poster (desktop) and the offer crop (phones, tablets) load on the first open only (data-src).
+     The form is a normal .js-form, so validation, phone format, the preview guard, n8n capture and GA4 come from the shared handler. -->
+<div class="promo-bd" id="promoBd" aria-hidden="true"></div>
+<div class="promo-dlg" id="promoDlg" role="dialog" aria-modal="true" aria-labelledby="promoTitle" aria-hidden="true">
+  <div class="promo-card">
+    <img class="promo-img promo-img-d" data-src="_promo-poster.webp" width="880" height="1246" alt="Mah Sing's M Aurora book-and-win poster. Prizes: Xiaomi TV S Pro Mini LED 55, Dyson V10 vacuum, Dyson purifier, Dyson Supersonic Lite hair dryer and an Aeon RM100 voucher, total prizes worth up to RM20,000">
+    <img class="promo-img promo-img-m" data-src="_promo-offer.webp" width="732" height="618" alt="Book a unit and win exciting home appliances, 15 Nov to 31 Dec 2026 at the M Aurora Sales Gallery. Prizes: Xiaomi TV S Pro Mini LED 55, Dyson V10 vacuum, Dyson purifier, Dyson Supersonic Lite hair dryer and an Aeon RM100 voucher, total prizes worth up to RM20,000">
+    <button type="button" class="promo-x" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <div class="promo-main">
+      <h3 id="promoTitle">Enquire now &amp; stand a chance to win!</h3>
+      <p class="promo-body">Request your unit price today and book a unit by 31 Dec 2026 for a chance to win exciting home appliances. Total prizes worth up to RM20,000. <!-- PROMO-TNC: link Mah Sing's promotion T&C here once received -->T&amp;C apply.</p>
+      <form class="js-form promo-form" data-form="promo" method="POST" action="https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8&amp;orgId=00D0o0000015t7i" novalidate>
+        <input type="hidden" name="oid" value="00D0o0000015t7i">
+        <input type="hidden" name="retURL" value="https://ver2.m-aurora.com.my/thank-you">
+        <input type="hidden" name="00N2j000000e0hv" value="M Aurora Microsite (Clone)">
+        <input type="hidden" name="00N2j000000e0hw" value="M Aurora">
+        <input type="hidden" name="00N2j000000e0ho" value="M Aurora Website">
+        <input type="hidden" name="00N2j000000e0hp" value="Website">
+        <input type="hidden" name="00N2j000000e0hR" value="1">
+        <div class="promo-fields">
+          <div class="field"><label class="f-label" for="pc-name">Full name</label>
+            <input class="f-input" id="pc-name" name="last_name" type="text" maxlength="80" placeholder="Your full name" required autocomplete="name"></div>
+          <div class="field"><label class="f-label" for="pc-phone">WhatsApp number</label>
+            <input class="f-input" id="pc-phone" name="mobile" type="tel" maxlength="20" placeholder="012-345 6789" required autocomplete="tel" inputmode="tel" data-my-phone></div>
+          <div class="field field-wide"><label class="f-label" for="pc-email">Email</label>
+            <input class="f-input" id="pc-email" name="email" type="email" maxlength="80" placeholder="you@example.com" required autocomplete="email"></div>
+        </div>
+        <p class="form-err" data-form-error></p>
+        <button class="btn btn-p" type="submit">Request my unit price</button>
+        <p class="promo-consent"><span class="promo-cm">By submitting, I agree to the </span><span class="promo-cd">By submitting this form, I have read and agreed to the </span><a href="https://m-aurora.com.my/terms-and-conditions/" target="_blank" rel="noopener">Terms &amp; Conditions</a> and <a href="https://m-aurora.com.my/privacy-policy/" target="_blank" rel="noopener">PDPA Notice</a>.<span class="promo-cm"> Promotion T&amp;C apply.</span></p>
+      </form>
+    </div>
+  </div>
+</div>
+
 <!-- STICKY BAR (mobile) + FLOATS. Option 9 (2 Nov 2026): after a quiz match the bar reads "YOUR MATCH Type D |
      Get Type D & C pricing" (.matched) and opens the quiz result form; the compare tray replaces it inside #compare-all. -->
 <div class="sticky" id="sticky">
@@ -2953,6 +3092,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <button type="button" class="btn btn-p sticky-m" id="stMatchBtn" data-cta-id="sticky_match_get_price">Get Type D &amp; C pricing</button>
 </div>
 <button class="to-top" id="toTop" aria-label="Scroll to top"><svg viewBox="0 0 24 24"><polyline points="6 15 12 9 18 15"/></svg></button>
+<!-- PROMO (14 Dec 2026, POP-C): floating pill. Phones: shows with the sticky bar, bottom left beside the to-top arrow. Desktop: bottom left from load,
+     held while it would sit on .hero-inner. Opens #promoDlg on a tap; cta_click promo_float comes from the page's own delegated listener. -->
+<button type="button" class="promo-pill" data-cta-id="promo_float" aria-haspopup="dialog" aria-controls="promoDlg"><svg class="promo-gift" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="5"/><path d="M5 13v8h14v-8"/><path d="M12 8v13"/><path d="M12 8c-2-4-6-4-6-1.5S9 8 12 8zM12 8c2-4 6-4 6-1.5S15 8 12 8z"/></svg><span class="pp-txt"><span class="pp-l1">Stand a chance to win</span><span class="pp-l2">Total prizes worth up to RM20,000</span></span></button>
 
 <!-- Option 9 (2 Nov 2026): the layout finder. One DOM for both shapes: a two-column modal on desktop (all three
      questions on the left, idle / loading / result on the right) and a one-question-per-screen sheet on phones
@@ -3917,10 +4059,10 @@ Array.prototype.forEach.call(document.querySelectorAll('.js-form'),function(form
     var fid=form.getAttribute('data-form')||'form';
     /* Standardised n8n form_id across all ver2 projects (2026-08-24), matching
        M Legasi: quickRegisterForm / mainRegisterForm / leadFormDrawer. */
-    var FORM_IDS={quick:'quickRegisterForm',main:'mainRegisterForm',drawer:'leadFormDrawer',layout:'layoutPanelForm',quiz:'finderResultForm'};
+    var FORM_IDS={quick:'quickRegisterForm',main:'mainRegisterForm',drawer:'leadFormDrawer',layout:'layoutPanelForm',quiz:'finderResultForm',promo:'promoPopupForm'};
     /* Option 9: lead_source names the CTA; the drawer keeps its trigger (hero, sticky, compare, ...) */
     var LEAD_SRC={layout:'layout_panel',quiz:'quiz_result'};
-    var leadSrc=(fid==='drawer'?(window._drawerSource||'drawer'):(LEAD_SRC[fid]||fid));
+    var leadSrc=(fid==='drawer'?(window._drawerSource||'drawer'):(fid==='promo'?(form.dataset.leadCta||'promo_button'):(LEAD_SRC[fid]||fid)));
     setLeadFields(form,null,leadSrc,null);
     var unitInterest=form.dataset.leadUnit||'not specified';
     var sid=captureDiagnostic(form,FORM_IDS[fid]||fid);
@@ -4509,6 +4651,161 @@ Array.prototype.forEach.call(
 
   renderOpts();setPhase('idle');setStep('q1');syncUi();renderCompare();renderBar();
   window.__o9=function(){return {FQ:FQ,CMP:CMP,fqOpen:fqOpen,fqRun:fqRun,csOpen:csOpen,cmpToggle:cmpToggle};};
+})();
+
+/* ============ PROMO (14 Dec 2026): POP-C offer pop-up, floating pill and auto-open ============
+   Mah Sing's book-and-win offer (to 31 Dec 2026). Everything is gated by html.promo-on, set in the head, so nothing runs or shows after the
+   end date. The form inside the pop-up is a normal .js-form (data-form="promo"): validation, phone format, the preview guard, n8n capture,
+   GA4 generate_lead and the z21_lead hand-off all come from the shared handler above, with no copy of that code.
+   Opens by itself at most once a session, never on landing: after the second different layout pick (1.5 s later) or after 30 s in the layouts.
+   Preview-only QA hooks (ignored on the live host): ?promo_t=<seconds>, ?promo_open=1, ?promo_reset=1. */
+(function(){
+  var root=document.documentElement,dlg=$('promoDlg'),bd=$('promoBd'),pill=document.querySelector('.promo-pill');
+  if(!dlg||!bd||!pill)return;
+  var pform=dlg.querySelector('form'),closeBtn=dlg.querySelector('.promo-x'),lay=$('layouts');
+  var mqD=window.matchMedia?window.matchMedia('(min-width:1024px)'):{matches:true};
+  var T=30;
+  if(IS_PREVIEW){
+    var tq=parseInt(_q.get('promo_t'),10);if(tq>0)T=tq;
+    if(_q.get('promo_reset')==='1'){try{sessionStorage.removeItem('z21_promo_seen');}catch(e0){}}
+  }
+  var S={open:false,pushed:false,kind:'button',via:'',opener:null,seen:false,picked:false,types:{},nTypes:0,secs:0,timeDone:false,pend:{}};
+  function ssGet(k){try{return sessionStorage.getItem(k);}catch(e){return null;}}
+  function ssSet(k,v){try{sessionStorage.setItem(k,v);}catch(e){}}
+  function curType(){var t=document.querySelector('#tabs .tab[aria-selected="true"]');return t?t.getAttribute('data-type'):'';}
+  function unitNow(){var t=S.picked?curType():'';return t?'Type '+t:'';}
+  function loadImg(){var im=dlg.querySelector(mqD.matches?'.promo-img-d':'.promo-img-m');
+    if(im&&!im.getAttribute('src'))im.setAttribute('src',im.getAttribute('data-src'));}
+
+  /* ---- open and close ---- */
+  function openDlg(kind,opener){
+    if(S.open)return;
+    S.open=true;S.kind=kind;S.opener=opener||null;S.seen=true;ssSet('z21_promo_seen','1');
+    var unit=unitNow();
+    setLeadFields(pform,unit,kind==='button'?'promo_button':'promo_auto',null);
+    loadImg();
+    root.classList.add('promo-open');
+    bd.classList.add('on');dlg.classList.add('on');
+    bd.setAttribute('aria-hidden','false');dlg.setAttribute('aria-hidden','false');
+    document.body.style.overflow='hidden';
+    try{history.pushState({promo:1},'');S.pushed=true;}catch(e){S.pushed=false;}
+    track({event:'promo_popup_open',trigger_source:kind,unit_interest:unit||'not specified'});
+    try{closeBtn.focus({preventScroll:true});}catch(e1){}
+    setTimeout(function(){if(S.open&&document.activeElement!==closeBtn){try{closeBtn.focus({preventScroll:true});}catch(e2){}}},60);
+  }
+  function finish(how){
+    if(!S.open)return;
+    S.open=false;S.pushed=false;S.via='';
+    bd.classList.remove('on');dlg.classList.remove('on');
+    bd.setAttribute('aria-hidden','true');dlg.setAttribute('aria-hidden','true');
+    root.classList.remove('promo-open');
+    /* stay locked if the quiz or compare sheet or the lead drawer is open, as closeLead() does */
+    document.body.style.overflow=((window.__o9Open&&window.__o9Open())||ld.classList.contains('open'))?'hidden':'';
+    track({event:'promo_popup_close',trigger_source:S.kind,close_method:how});
+    var o=S.opener;S.opener=null;
+    if(o&&o.focus){try{o.focus({preventScroll:true});}catch(e){}}
+  }
+  function closeDlg(how){
+    if(!S.open)return;
+    if(S.pushed){S.via=how;try{history.back();return;}catch(e){}}   /* popstate finishes the close */
+    finish(how);
+  }
+  pill.addEventListener('click',function(){openDlg('button',pill);});
+  closeBtn.addEventListener('click',function(){closeDlg('x');});
+  bd.addEventListener('click',function(){closeDlg('backdrop');});
+  window.addEventListener('popstate',function(){if(S.open)finish(S.via||'back');});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&S.open){e.preventDefault();closeDlg('esc');}});
+  /* keep Tab inside the dialog */
+  dlg.addEventListener('keydown',function(e){
+    if(e.key!=='Tab')return;
+    var f=Array.prototype.filter.call(dlg.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]):not([type="hidden"]),select,textarea'),function(el){return el.getClientRects().length>0;});
+    if(!f.length)return;
+    var first=f[0],last=f[f.length-1],a=document.activeElement;
+    if(e.shiftKey&&(a===first||!dlg.contains(a))){e.preventDefault();last.focus();}
+    else if(!e.shiftKey&&(a===last||!dlg.contains(a))){e.preventDefault();first.focus();}
+  });
+  document.addEventListener('focusin',function(e){if(S.open&&!dlg.contains(e.target)){try{closeBtn.focus({preventScroll:true});}catch(x){}}});
+  if(mqD.addEventListener)mqD.addEventListener('change',function(){if(S.open)loadImg();});
+
+  /* ---- desktop pill: held while it would sit on the hero copy ---- */
+  function holdPill(){
+    var hi=document.querySelector('.hero-inner');
+    if(!mqD.matches||!hi){pill.classList.remove('hold');return;}
+    var a=pill.getBoundingClientRect(),b=hi.getBoundingClientRect();
+    pill.classList.toggle('hold',a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top);
+  }
+  var holdQ=false;
+  function holdSoon(){if(holdQ)return;holdQ=true;window.requestAnimationFrame(function(){holdQ=false;holdPill();});}
+  window.addEventListener('scroll',holdSoon,{passive:true});window.addEventListener('resize',holdSoon);window.addEventListener('load',holdSoon);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(holdSoon);
+  holdPill();
+
+  /* ---- auto-open ---- */
+  function typed(){
+    var els=document.querySelectorAll('.js-form [name="last_name"],.js-form [name="mobile"],.js-form [name="email"]');
+    for(var i=0;i<els.length;i++){if((els[i].value||'').trim())return true;}
+    return false;
+  }
+  function skipAuto(){
+    if(!root.classList.contains('promo-on')||root.classList.contains('clean'))return true;
+    if(S.open||S.seen||ssGet('z21_promo_seen')||ssGet('z21_lead'))return true;
+    return typed();
+  }
+  function blocked(){
+    var a=document.activeElement,tg=a&&a.tagName,lbEl2=$('lb'),vr2=$('vrLb');
+    return ld.classList.contains('open')||!!(window.__o9Open&&window.__o9Open())||!!(lbEl2&&lbEl2.classList.contains('on'))||!!(vr2&&vr2.classList.contains('on'))||
+      document.body.classList.contains('mm-open')||tg==='INPUT'||tg==='SELECT'||tg==='TEXTAREA';
+  }
+  /* kind: auto_layout_pick (1.5 s after the pick) or auto_layout_time. Skip = do nothing; busy = wait, re-check every 1 s, drop after 15 s */
+  function arm(kind){
+    if(S.pend[kind])return;
+    S.pend[kind]=true;
+    var t0=Date.now();
+    function attempt(){
+      if(skipAuto()){S.pend[kind]=false;return;}
+      if(blocked()){
+        if(Date.now()-t0>=15000){S.pend[kind]=false;return;}
+        setTimeout(attempt,1000);return;
+      }
+      S.pend[kind]=false;openDlg(kind,null);
+    }
+    setTimeout(attempt,kind==='auto_layout_pick'?1500:0);
+  }
+  /* rule 1: the second different layout pick. The type on view at load is not a pick. */
+  var PICK_SRC={tab:1,keys:1,swipe:1,hero_pill:1,compare:1};
+  var origSet=window.setType;
+  if(typeof origSet==='function'){
+    window.setType=function(t,src){
+      var r=origSet.apply(this,arguments);
+      try{
+        var id=String(t);
+        if(curType()===id){
+          S.picked=true;
+          if(PICK_SRC[src||'tab']===1){
+            if(!S.types[id]){S.types[id]=1;S.nTypes++;}
+            if(S.nTypes>=2)arm('auto_layout_pick');
+          }
+        }
+      }catch(e){}
+      return r;
+    };
+  }
+  /* rule 2: 30 s with the layouts section filling the screen (40% of its height, or all of it if shorter), counted while the tab is visible */
+  function layoutsInView(){
+    if(!lay)return false;
+    var vh=window.innerHeight,r=lay.getBoundingClientRect(),v=Math.min(r.bottom,vh)-Math.max(r.top,0);
+    return v>0&&v>=Math.min(.4*vh,r.height-1);
+  }
+  if(root.classList.contains('promo-on')&&!root.classList.contains('clean')){
+    var tm=setInterval(function(){
+      if(S.seen||ssGet('z21_promo_seen')){clearInterval(tm);return;}
+      if(document.visibilityState==='visible'&&layoutsInView()){
+        S.secs++;
+        if(S.secs>=T&&!S.timeDone){S.timeDone=true;arm('auto_layout_time');}
+      }
+    },1000);
+  }
+  if(IS_PREVIEW&&_q.get('promo_open')==='1')setTimeout(function(){openDlg('button',null);},1000);
 })();
 
 render();
