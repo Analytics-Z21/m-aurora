@@ -2271,13 +2271,13 @@ html.promo-on .promo-strip{display:flex}
    sit on a form field; the rules below hide it with the other overlays. */
 .promo-tab{position:fixed;right:0;top:26%;z-index:998;box-sizing:border-box;width:44px;padding:14px 0 16px;border:0;border-radius:12px 0 0 12px;
   background:#F6C9D8;color:#151B3B;flex-direction:column;align-items:center;gap:10px;font-family:var(--fb);cursor:pointer;
-  box-shadow:-6px 8px 22px rgba(0,0,0,.35);opacity:1;pointer-events:auto;transition:opacity .25s;touch-action:manipulation}
+  box-shadow:-6px 8px 22px rgba(0,0,0,.35);opacity:1;pointer-events:auto;visibility:visible;transition:opacity .25s,visibility 0s;touch-action:manipulation}
 html.promo-on .promo-tab{display:flex}
 .promo-tab .promo-gift{width:20px;height:20px;color:#151B3B}
 .promo-tab .pt-txt{display:block;writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;font-size:14px;font-weight:700;letter-spacing:.3px;line-height:1;text-align:left}
 .promo-tab .pt-l1,.promo-tab .pt-l2{display:block}
 .promo-tab .pt-l2{display:none}
-.promo-tab.hold,#ld.open~.promo-tab,html.promo-open .promo-tab,html.o9-lock .promo-tab,body.mm-open .promo-tab,html.clean .promo-tab{opacity:0!important;pointer-events:none!important}
+.promo-tab.hold,#ld.open~.promo-tab,html.promo-open .promo-tab,html.o9-lock .promo-tab,body.mm-open .promo-tab,html.clean .promo-tab{opacity:0!important;pointer-events:none!important;visibility:hidden!important;transition:opacity .25s,visibility 0s .25s}
 @media(min-width:1024px){
   .promo-tab{width:58px;padding:18px 0 20px;gap:12px;top:50%;transform:translateY(-50%)}
   .promo-tab .promo-gift{width:26px;height:26px}
@@ -2337,7 +2337,7 @@ html.clean .promo-bd,html.clean .promo-dlg{display:none!important}
   .promo-cm{display:none}
   .promo-cd{display:inline}
 }
-@media(prefers-reduced-motion:reduce){.promo-tab,.promo-bd,.promo-dlg{transition:none}}
+@media(prefers-reduced-motion:reduce){.promo-bd,.promo-dlg{transition:none}.promo-tab{transition:none!important}}
 </style>
 <noscript><style>.dawn-bg:not(.in){background-image:url('_view.webp')!important}</style></noscript>
 </head>
@@ -4748,7 +4748,28 @@ Array.prototype.forEach.call(
     var a=document.activeElement,tg=a&&a.tagName;
     return tg==='INPUT'||tg==='SELECT'||tg==='TEXTAREA';
   }
-  function tabEval(){tab.classList.toggle('hold',kbUp()||onField());}
+  /* ...or while it sits on most of a button or link (the desktop gallery arrow, a slide dot): a control counts when the tab
+     covers its centre or 40% or more of it, so a full-width bar with only its end under the tab keeps the tab on screen */
+  var TAB_CTRL='a[href],button,[role="button"],input,select,textarea,summary,[tabindex]:not([tabindex="-1"])';
+  function onControl(){
+    var a=tab.getBoundingClientRect();if(a.width<=0||a.height<=0)return false;
+    var seen=[],xs=[a.left+6,a.left+a.width/2,a.right-6];
+    for(var y=a.top+6;y<a.bottom;y+=22){
+      for(var j=0;j<3;j++){
+        var st=document.elementsFromPoint(xs[j],y),k=0;
+        while(k<st.length&&(st[k]===tab||tab.contains(st[k])))k++;
+        var c=st[k]&&st[k].closest?st[k].closest(TAB_CTRL):null;
+        if(!c||seen.indexOf(c)>-1||c.closest('#promoDlg'))continue;
+        seen.push(c);
+        var r=c.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+        if(cx>=a.left&&cx<=a.right&&cy>=a.top&&cy<=a.bottom)return true;
+        var w=Math.min(a.right,r.right)-Math.max(a.left,r.left),h=Math.min(a.bottom,r.bottom)-Math.max(a.top,r.top);
+        if(w>0&&h>0&&w*h>=.4*r.width*r.height)return true;
+      }
+    }
+    return false;
+  }
+  function tabEval(){tab.classList.toggle('hold',kbUp()||onField()||onControl());}
   var tabQ=false;
   function tabSoon(){if(tabQ)return;tabQ=true;window.requestAnimationFrame(function(){tabQ=false;tabEval();});}
   window.addEventListener('scroll',tabSoon,{passive:true});window.addEventListener('resize',tabSoon);window.addEventListener('load',tabSoon);
