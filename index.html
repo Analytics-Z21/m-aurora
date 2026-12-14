@@ -2364,7 +2364,7 @@ html.clean .promo-prizes,html.clean .pz-lb{display:none!important}
   html.promo-on #ldSub .sub-l{display:none}
   html.promo-on #ld .ld-sub{margin-bottom:14px}
   html.promo-on #ld .ld-pair{margin-bottom:10px}
-  #ld .promo-prizes{margin:0 0 18px}
+  #ld .promo-prizes{margin:0 0 14px}   /* board 18; 14 gives the one-layout drawer a few px of room above the iPhone screen edge */
 }
 /* the banner */
 .pz-lb{position:fixed;inset:0;z-index:1250;background:rgba(11,16,42,.6);flex-direction:column;align-items:center;padding-top:12px;overflow:hidden;
@@ -4858,6 +4858,9 @@ Array.prototype.forEach.call(
   if(mqD.addEventListener)mqD.addEventListener('change',tabSoon);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(tabSoon);
   if(window.ResizeObserver)new ResizeObserver(tabSoon).observe(document.body);   /* a form moving into the tab's band without a scroll */
+  /* re-check once an overlay has gone (the drawer slides out over 0.35 s): closing the prizes banner hands focus back while the drawer still covers the tab */
+  var ovT=0;function afterOverlay(){clearTimeout(ovT);ovT=setTimeout(function(){tabEval(true);},420);}
+  if(window.MutationObserver){var mo=new MutationObserver(afterOverlay);mo.observe(ld,{attributes:true,attributeFilter:['class']});mo.observe(root,{attributes:true,attributeFilter:['class']});}
   tabEval(true);
 
   /* ---- auto-open ---- */
