@@ -2297,7 +2297,7 @@ html.clean .promo-bd,html.clean .promo-dlg{display:none!important}
 .promo-img:not([src]){visibility:hidden}
 .promo-img-m{width:100%;height:auto;aspect-ratio:732/618}
 .promo-img-d{display:none}
-.promo-x{position:absolute;top:6px;right:6px;z-index:3;width:44px;height:44px;border-radius:50%;background:rgba(11,16,42,.7);color:#fff;display:flex;align-items:center;justify-content:center;touch-action:manipulation}
+.promo-x{position:sticky;top:0;margin:0 0 -44px auto;transform:translate(-6px,6px);z-index:3;width:44px;height:44px;border-radius:50%;background:rgba(11,16,42,.7);color:#fff;display:flex;align-items:center;justify-content:center;touch-action:manipulation}
 .promo-x svg{width:18px;height:18px}
 .promo-main{padding:10px 12px;display:flex;flex-direction:column;gap:6px}
 .promo-main h3,.promo-body{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
@@ -2318,7 +2318,7 @@ html.clean .promo-bd,html.clean .promo-dlg{display:none!important}
   .promo-card{width:min(920px,calc(100vw - 48px));max-height:none;overflow:visible;display:grid;grid-template-columns:auto minmax(0,1fr)}
   .promo-img-m{display:none}
   .promo-img-d{display:block;width:auto;height:min(623px,calc(100vh - 48px));aspect-ratio:880/1246}
-  .promo-x{top:40px;right:40px;background:#E6EBEA;color:#151B3B}
+  .promo-x{position:absolute;top:40px;right:40px;margin:0;transform:none;background:#E6EBEA;color:#151B3B}
   .promo-main{padding:40px 40px 36px;gap:16px;max-height:calc(100vh - 48px);overflow-y:auto}
   .promo-main h3,.promo-body{position:static;width:auto;height:auto;margin:0;overflow:visible;clip:auto;white-space:normal}
   .promo-main h3{font:700 34px/1.1 var(--fd);color:#151B3B;padding-right:60px;text-wrap:wrap}
@@ -3053,9 +3053,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="promo-bd" id="promoBd" aria-hidden="true"></div>
 <div class="promo-dlg" id="promoDlg" role="dialog" aria-modal="true" aria-labelledby="promoTitle" aria-hidden="true">
   <div class="promo-card">
+    <button type="button" class="promo-x" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
     <img class="promo-img promo-img-d" data-src="_promo-poster.webp" width="880" height="1246" alt="Mah Sing's M Aurora book-and-win poster. Prizes: Xiaomi TV S Pro Mini LED 55, Dyson V10 vacuum, Dyson purifier, Dyson Supersonic Lite hair dryer and an Aeon RM100 voucher, total prizes worth up to RM20,000">
     <img class="promo-img promo-img-m" data-src="_promo-offer.webp" width="732" height="618" alt="Book a unit and win exciting home appliances, 15 Nov to 31 Dec 2026 at the M Aurora Sales Gallery. Prizes: Xiaomi TV S Pro Mini LED 55, Dyson V10 vacuum, Dyson purifier, Dyson Supersonic Lite hair dryer and an Aeon RM100 voucher, total prizes worth up to RM20,000">
-    <button type="button" class="promo-x" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
     <div class="promo-main">
       <h3 id="promoTitle">Enquire now &amp; stand a chance to win!</h3>
       <p class="promo-body">Request your unit price today and book a unit by 31 Dec 2026 for a chance to win exciting home appliances. Total prizes worth up to RM20,000. <!-- PROMO-TNC: link Mah Sing's promotion T&C here once received -->T&amp;C apply.</p>
@@ -4776,12 +4776,12 @@ Array.prototype.forEach.call(
   var origSet=window.setType;
   if(typeof origSet==='function'){
     window.setType=function(t,src){
-      var r=origSet.apply(this,arguments);
+      var prev=curType(),r=origSet.apply(this,arguments);
       try{
         var id=String(t);
         if(curType()===id){
           S.picked=true;
-          if(PICK_SRC[src||'tab']===1){
+          if(PICK_SRC[src||'tab']===1&&id!==prev){   /* tapping the layout already on view is not a pick */
             if(!S.types[id]){S.types[id]=1;S.nTypes++;}
             if(S.nTypes>=2)arm('auto_layout_pick');
           }
