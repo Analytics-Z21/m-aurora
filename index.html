@@ -4748,8 +4748,9 @@ Array.prototype.forEach.call(
     var a=document.activeElement,tg=a&&a.tagName;
     return tg==='INPUT'||tg==='SELECT'||tg==='TEXTAREA';
   }
-  /* ...or while it sits on most of a button or link (the desktop gallery arrow, a slide dot): a control counts when the tab
-     covers its centre or 40% or more of it, so a full-width bar with only its end under the tab keeps the tab on screen */
+  /* ...or while it sits on a button or link (the desktop gallery arrow, a slide dot): a control counts when the tab covers
+     its centre or 15% or more of it, so a full-width bar with only its end under the tab (about 6 to 9%) keeps the tab on
+     screen. The hit tests are dear on a slow phone, so they run once scrolling pauses, not on every frame. */
   var TAB_CTRL='a[href],button,[role="button"],input,select,textarea,summary,[tabindex]:not([tabindex="-1"])';
   function onControl(){
     var a=tab.getBoundingClientRect();if(a.width<=0||a.height<=0)return false;
@@ -4764,20 +4765,24 @@ Array.prototype.forEach.call(
         var r=c.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
         if(cx>=a.left&&cx<=a.right&&cy>=a.top&&cy<=a.bottom)return true;
         var w=Math.min(a.right,r.right)-Math.max(a.left,r.left),h=Math.min(a.bottom,r.bottom)-Math.max(a.top,r.top);
-        if(w>0&&h>0&&w*h>=.4*r.width*r.height)return true;
+        if(w>0&&h>0&&w*h>=.15*r.width*r.height)return true;
       }
     }
     return false;
   }
-  function tabEval(){tab.classList.toggle('hold',kbUp()||onField()||onControl());}
-  var tabQ=false;
-  function tabSoon(){if(tabQ)return;tabQ=true;window.requestAnimationFrame(function(){tabQ=false;tabEval();});}
-  window.addEventListener('scroll',tabSoon,{passive:true});window.addEventListener('resize',tabSoon);window.addEventListener('load',tabSoon);
+  var tabQ=false,ctlHold=false,ctlT=0;
+  function tabEval(full){if(full)ctlHold=onControl();tab.classList.toggle('hold',kbUp()||onField()||ctlHold);}
+  function tabSoon(){
+    if(!tabQ){tabQ=true;window.requestAnimationFrame(function(){tabQ=false;tabEval(false);});}
+    clearTimeout(ctlT);ctlT=setTimeout(function(){tabEval(true);},120);
+  }
+  /* capture: the page and any scroller inside it (the gallery, the type tabs) */
+  document.addEventListener('scroll',tabSoon,{capture:true,passive:true});window.addEventListener('resize',tabSoon);window.addEventListener('load',tabSoon);
   document.addEventListener('focusin',tabSoon);document.addEventListener('focusout',tabSoon);
   if(mqD.addEventListener)mqD.addEventListener('change',tabSoon);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(tabSoon);
   if(window.ResizeObserver)new ResizeObserver(tabSoon).observe(document.body);   /* a form moving into the tab's band without a scroll */
-  tabEval();
+  tabEval(true);
 
   /* ---- auto-open ---- */
   function typed(){
