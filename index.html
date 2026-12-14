@@ -2277,7 +2277,7 @@ html.promo-on .promo-tab{display:flex}
 .promo-tab .pt-txt{display:block;writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;font-size:14px;font-weight:700;letter-spacing:.3px;line-height:1;text-align:left}
 .promo-tab .pt-l1,.promo-tab .pt-l2{display:block}
 .promo-tab .pt-l2{display:none}
-.promo-tab.hold,#ld.open~.promo-tab,html.promo-open .promo-tab,html.o9-lock .promo-tab,body.mm-open .promo-tab,html.clean .promo-tab{opacity:0!important;pointer-events:none!important;visibility:hidden!important;transition:opacity .25s,visibility 0s .25s}
+.promo-tab.hold,#ld.open~.promo-tab,html.promo-open .promo-tab,html.pz-open .promo-tab,html.o9-lock .promo-tab,body.mm-open .promo-tab,html.clean .promo-tab{opacity:0!important;pointer-events:none!important;visibility:hidden!important;transition:opacity .25s,visibility 0s .25s}
 @media(min-width:1024px){
   .promo-tab{width:58px;padding:18px 0 20px;gap:12px;top:50%;transform:translateY(-50%)}
   .promo-tab .promo-gift{width:26px;height:26px}
@@ -2338,6 +2338,49 @@ html.clean .promo-bd,html.clean .promo-dlg{display:none!important}
   .promo-cd{display:inline}
 }
 @media(prefers-reduced-motion:reduce){.promo-bd,.promo-dlg{transition:none}.promo-tab{transition:none!important}}
+/* ----- PROMO (14 Dec 2026, POP-C round 12): the prizes in the price drawer and the quiz result form, and the banner they open.
+   Block = poster thumbnail + "Win prizes worth up to RM20,000" + "See the prizes". Everything hides unless html.promo-on. ----- */
+.promo-prizes,.pz-lb{display:none}
+html.promo-on .promo-prizes{display:flex}
+html.clean .promo-prizes,html.clean .pz-lb{display:none!important}
+.promo-prizes{box-sizing:border-box;align-items:center;gap:10px;padding:10px 12px;background:#FCEEF3;border:1px solid #F2C2D3;border-radius:10px;text-align:left}
+.pz-thumb{position:relative;flex:none;display:block;width:48px;height:68px;padding:0;overflow:hidden;border-radius:6px;border:1px solid #F0CFDB;background:#F6DCE5;touch-action:manipulation}
+.pz-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.pz-zoom{position:absolute;right:3px;bottom:3px;width:20px;height:20px;border-radius:50%;background:rgba(11,16,42,.78);color:#fff;display:flex;align-items:center;justify-content:center}
+.pz-text{min-width:0}
+.pz-h{display:block;font:700 14px/20px var(--fb);color:#151B3B}
+.pz-l{margin-top:3px;font:400 12.5px/18px var(--fb);color:#4B5070}
+.pz-tc{font-weight:600;color:#151B3B;white-space:nowrap}
+.pz-see{display:inline-block;box-sizing:content-box;padding:13px 0;margin:-13px 0;border:0;background:none;color:#1E2F6B;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;white-space:nowrap;cursor:pointer;touch-action:manipulation}
+.pz-sz{display:inline-flex;vertical-align:-2px;margin-right:4px}
+.pz-thumb:focus-visible,.pz-see:focus-visible{outline:2px solid #1E2F6B;outline-offset:2px}
+@media(min-width:769px){.pz-thumb{width:60px;height:85px}}
+/* in the drawer: 22 px under the receive row, 20 px above the first field (desktop and tablet); phones lose the receive row, so 14 and 18 */
+#ld .promo-prizes{margin:22px 0 20px}
+#ldSub .sub-s{display:none}
+@media(max-width:768px){
+  html.promo-on #ld .rlabel,html.promo-on #ld .receive{display:none}
+  html.promo-on #ldSub .sub-s{display:inline}
+  html.promo-on #ldSub .sub-l{display:none}
+  html.promo-on #ld .ld-sub{margin-bottom:14px}
+  #ld .promo-prizes{margin:0 0 18px}
+}
+/* the banner */
+.pz-lb{position:fixed;inset:0;z-index:1250;background:rgba(11,16,42,.6);flex-direction:column;align-items:center;padding-top:12px;overflow:hidden;
+  opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s linear .2s}
+html.promo-on .pz-lb{display:flex}
+.pz-lb.on{opacity:1;visibility:visible;transition:opacity .2s,visibility 0s}
+.pz-box{position:relative;width:min(366px,calc(100vw - 24px),calc((100vh - 100px)*880/1246));width:min(366px,calc(100vw - 24px),calc((100dvh - 100px)*880/1246))}
+.pz-img{display:block;width:100%;height:auto;aspect-ratio:880/1246;background:#EDE7DA;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.pz-img:not([src]){visibility:hidden}
+.pz-x{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;background:rgba(11,16,42,.72);color:#fff;display:flex;align-items:center;justify-content:center;touch-action:manipulation}
+.pz-back{display:block;box-sizing:border-box;width:100%;height:48px;margin-top:16px;padding:0 16px;border:1.5px solid rgba(254,252,247,.7);border-radius:0;background:transparent;color:#fff;font:700 15px/1 var(--fb);touch-action:manipulation}
+.pz-x:focus-visible,.pz-back:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(min-width:1024px){
+  .pz-lb{padding-top:30px}
+  .pz-box{width:min(551px,calc((100vh - 124px)*880/1246));width:min(551px,calc((100dvh - 124px)*880/1246))}
+}
+@media(prefers-reduced-motion:reduce){.pz-lb{transition:none}}
 </style>
 <noscript><style>.dawn-bg:not(.in){background-image:url('_view.webp')!important}</style></noscript>
 </head>
@@ -2453,7 +2496,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
              the layout panel strip carries the offer on every screen. Hidden unless html.promo-on. -->
         <div class="promo-hero-card">
           <svg class="promo-gift" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="5"/><path d="M5 13v8h14v-8"/><path d="M12 8v13"/><path d="M12 8c-2-4-6-4-6-1.5S9 8 12 8zM12 8c2-4 6-4 6-1.5S15 8 12 8z"/></svg>
-          <p><strong>Enquire now &amp; stand a chance to win!</strong> Request your unit price today and book a unit by 31 Dec 2026 for a chance to win exciting home appliances. Total prizes worth up to RM20,000. <!-- PROMO-TNC: link Mah Sing's promotion T&C here once received --><span class="promo-tc">T&amp;C apply.</span></p>
+          <p><strong>Enquire now &amp; stand a chance to win!</strong> Book a unit by 31 Dec 2026. Total prizes worth up to RM20,000. <!-- PROMO-TNC: link Mah Sing's promotion T&C here once received --><span class="promo-tc">T&amp;C apply.</span></p>
         </div>
         <!-- 20 Oct 2026 (Justin): the hero trust line removed -->
       </div>
@@ -2627,7 +2670,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <!-- PROMO (14 Dec 2026, AUR-1): the offer line in the price panel, all screens. Hidden unless html.promo-on. -->
         <div class="promo-strip">
           <svg class="promo-gift" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="5"/><path d="M5 13v8h14v-8"/><path d="M12 8v13"/><path d="M12 8c-2-4-6-4-6-1.5S9 8 12 8zM12 8c2-4 6-4 6-1.5S15 8 12 8z"/></svg>
-          <p><strong>Enquire now &amp; stand a chance to win!</strong> Request your unit price today and book a unit by 31 Dec 2026 for a chance to win exciting home appliances. Total prizes worth up to RM20,000. <!-- PROMO-TNC: link Mah Sing's promotion T&C here once received --><span class="promo-tc">T&amp;C apply.</span></p>
+          <p><strong>Enquire now &amp; stand a chance to win!</strong> Book a unit by 31 Dec 2026. Total prizes worth up to RM20,000. <!-- PROMO-TNC: link Mah Sing's promotion T&C here once received --><span class="promo-tc">T&amp;C apply.</span></p>
         </div>
         <ul class="o9-ticks">
           <li>Price after current rebates</li>
@@ -3021,12 +3064,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="ld-unit" id="ldUnit"><span class="k">Enquiring about</span><span class="v" id="ldUnitVal"></span></div>
     <div class="ld-pair" id="ldPair" hidden></div>
     <h2 id="ldTitle">Get your price list</h2>
-    <p class="ld-sub" id="ldSub">We will WhatsApp you the floor plans, pricing after rebates and current availability. No obligation.</p>
+    <p class="ld-sub" id="ldSub"><span class="sub-l">We will WhatsApp you the floor plans, pricing after rebates and current availability. No obligation.</span><span class="sub-s">We'll WhatsApp you the price list and floor plans. No obligation.</span></p>
     <div class="rlabel">You'll receive:</div>
     <div class="receive">
       <span class="r"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>Floor Plans</span>
       <span class="r"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>Full Pricing</span>
       <span class="r"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>Loan Assistance</span>
+    </div>
+    <!-- PROMO (14 Dec 2026, POP-C round 12): the prizes in the drawer. A poster thumbnail and "See the prizes" open the full poster in #pzLb.
+         Hidden unless html.promo-on. -->
+    <div class="promo-prizes" data-pz-from="drawer">
+      <button type="button" class="pz-thumb" id="pzThumbLd" data-pz-cta="thumb" aria-haspopup="dialog" aria-label="See the prizes: open the poster"><img src="_promo-thumb.webp" width="120" height="170" alt="" loading="lazy" decoding="async"><span class="pz-zoom"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2M11 8.2v5.6M8.2 11h5.6"/></svg></span></button>
+      <div class="pz-text">
+        <b class="pz-h">Win prizes worth up to RM20,000</b>
+        <div class="pz-l">Book a unit by 31 Dec 2026 for a chance to win. <!-- PROMO-TNC: link Mah Sing's promotion T&C here once received --><span class="pz-tc">T&amp;C apply</span> <span aria-hidden="true">&middot;</span> <button type="button" class="pz-see" id="pzSeeLd" data-pz-cta="see_link" aria-haspopup="dialog"><span class="pz-sz"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2M11 8.2v5.6M8.2 11h5.6"/></svg></span>See the prizes</button></div>
+      </div>
     </div>
     <form class="js-form" data-form="drawer" method="POST" action="https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8&amp;orgId=00D0o0000015t7i" novalidate>
       <input type="hidden" name="oid" value="00D0o0000015t7i">
@@ -3098,6 +3150,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- PROMO (14 Dec 2026, POP-C): side tab on the right edge, visible from load on every screen; steps aside while it would cover a form field.
      Opens #promoDlg on a tap; cta_click promo_tab comes from the page's own delegated listener. -->
 <button type="button" class="promo-tab" data-cta-id="promo_tab" aria-haspopup="dialog" aria-controls="promoDlg" aria-label="Win prizes worth up to RM20,000"><svg class="promo-gift" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="5"/><path d="M5 13v8h14v-8"/><path d="M12 8v13"/><path d="M12 8c-2-4-6-4-6-1.5S9 8 12 8zM12 8c2-4 6-4 6-1.5S15 8 12 8z"/></svg><span class="pt-txt"><span class="pt-l1">Win prizes</span> <span class="pt-l2">Up to RM20,000</span></span></button>
+<!-- PROMO (14 Dec 2026, POP-C round 12): the prizes banner. Opens from the poster thumbnail or "See the prizes" in the price drawer and the quiz result form,
+     over them (z-index 1250: above the drawer 1101, quiz 1100 and pop-up 1200, below the gallery 1300 and 360 viewer 1400). The poster loads on the first open only.
+     Hidden unless html.promo-on. -->
+<div class="pz-lb" id="pzLb" role="dialog" aria-modal="true" aria-label="The prizes" aria-hidden="true">
+  <div class="pz-box">
+    <img class="pz-img" data-src="_promo-poster.webp" width="880" height="1246" alt="Book a unit and win exciting home appliances, 15 Nov to 31 Dec 2026 at the M Aurora Sales Gallery. Prizes: Xiaomi TV S Pro Mini LED 55, Dyson V10 vacuum, Dyson purifier, Dyson Supersonic Lite hair dryer and an Aeon RM100 voucher, total prizes worth up to RM20,000">
+    <button type="button" class="pz-x" aria-label="Close the prizes"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <button type="button" class="pz-back">Back to the form</button>
+  </div>
+</div>
 
 <!-- Option 9 (2 Nov 2026): the layout finder. One DOM for both shapes: a two-column modal on desktop (all three
      questions on the left, idle / loading / result on the right) and a one-question-per-screen sheet on phones
@@ -3154,6 +3216,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div class="fq-form">
             <h3 class="fq-fh" id="fqFormTitle">Get pricing on WhatsApp</h3>
             <p class="fq-fs" id="fqFormSub">A sales advisor sends the price after rebates for both, which units are still open, and loan guidance. No obligation.</p>
+            <!-- PROMO (14 Dec 2026, POP-C round 12): the prizes in the quiz. A poster thumbnail and "See the prizes" open the full poster in #pzLb.
+                 Hidden unless html.promo-on. -->
+        <div class="promo-prizes" data-pz-from="quiz">
+              <button type="button" class="pz-thumb" id="pzThumbFq" data-pz-cta="thumb" aria-haspopup="dialog" aria-label="See the prizes: open the poster"><img src="_promo-thumb.webp" width="120" height="170" alt="" loading="lazy" decoding="async"><span class="pz-zoom"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2M11 8.2v5.6M8.2 11h5.6"/></svg></span></button>
+              <div class="pz-text">
+                <b class="pz-h">Win prizes worth up to RM20,000</b>
+                <div class="pz-l">Book a unit by 31 Dec 2026 for a chance to win. <!-- PROMO-TNC: link Mah Sing's promotion T&C here once received --><span class="pz-tc">T&amp;C apply</span> <span aria-hidden="true">&middot;</span> <button type="button" class="pz-see" id="pzSeeFq" data-pz-cta="see_link" aria-haspopup="dialog"><span class="pz-sz"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2M11 8.2v5.6M8.2 11h5.6"/></svg></span>See the prizes</button></div>
+              </div>
+            </div>
             <form class="js-form" data-form="quiz" method="POST" action="https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8&amp;orgId=00D0o0000015t7i" novalidate>
               <input type="hidden" name="oid" value="00D0o0000015t7i">
               <input type="hidden" name="retURL" value="https://ver2.m-aurora.com.my/thank-you">
@@ -3891,23 +3962,26 @@ Array.prototype.forEach.call(document.querySelectorAll('.more-wrap'),function(w)
    then takes the pair heading, the plan tags and the pair button label. data-open-lead stays the CTA source. */
 var ld=$('ld'),ldBack=$('ldBackdrop'),lastFocus=null;
 function ldSub(unit){return 'We will WhatsApp you the '+(unit?unit+' floor plan':'floor plans')+', pricing after rebates and current availability. No obligation.';}
+/* 14 Dec 2026 (POP-C round 12): phones show the short sub line so the whole button sits on the first screen; #ldSub holds both, CSS picks one */
+function ldSubShort(unit){return "We'll WhatsApp you the "+(unit?unit+' price list and floor plan':'price list and floor plans')+'. No obligation.';}
+function setLdSub(l,sh){var e=$('ldSub'),a=e.querySelector('.sub-l'),b=e.querySelector('.sub-s');if(a)a.textContent=l;if(b)b.textContent=sh;}
 function openLead(e){
   if(e)e.preventDefault();
   lastFocus=document.activeElement;
   var srcEl=e&&e.currentTarget,source=srcEl?(srcEl.getAttribute('data-open-lead')||'page'):'page';
   var units=(srcEl?(srcEl.getAttribute('data-unit')||''):'').split(',').map(function(x){return x.trim();}).filter(Boolean);
   var ids=units.map(function(x){return x.replace(/^Type /,'');});
-  var uWrap=$('ldUnit'),uVal=$('ldUnitVal'),title=$('ldTitle'),sub=$('ldSub'),pair=$('ldPair'),btn=$('ldSubmit');
+  var uWrap=$('ldUnit'),uVal=$('ldUnitVal'),title=$('ldTitle'),pair=$('ldPair'),btn=$('ldSubmit');
   /* the plan tag(s) name the unit(s); the old "Enquiring about" chip stays in the markup but no longer shows */
   uWrap.classList.remove('on');uVal.textContent=units.join(' & ');
   pair.innerHTML=ids.map(function(k){return '<span><img src="_plan-'+k+'.jpg" alt="" width="36" height="40">Type '+k+'</span>';}).join('');pair.hidden=!ids.length;
   if(units.length===2){
     title.textContent='Comparing '+units[0]+' and '+units[1]+'?';
-    sub.textContent='We will WhatsApp you both prices after rebates, which units are still open, and help you decide. No obligation.';
+    setLdSub('We will WhatsApp you both prices after rebates, which units are still open, and help you decide. No obligation.',"We'll WhatsApp you both prices and help you decide. No obligation.");
     btn.textContent='Get Type '+ids[0]+' & '+ids[1]+' pricing';
   }else{
     title.textContent=units.length?'Get the '+units[0]+' price list':'Get your price list';
-    sub.textContent=ldSub(units[0]);btn.textContent='Get my price list now';
+    setLdSub(ldSub(units[0]),ldSubShort(units[0]));btn.textContent='Get my price list now';
   }
   setLeadFields(ld.querySelector('form'),units.join('; '),source,'');
   ld.classList.add('open');ldBack.classList.add('open');
@@ -4642,7 +4716,8 @@ Array.prototype.forEach.call(
     fqClose();
   });
   $('stMatchBtn').addEventListener('click',function(){fqOpen('sticky','result');});
-  window.addEventListener('popstate',function(){if(FQ.open)fqClose(true);else if(CMP.open)csClose(true);});
+  window.addEventListener('popstate',function(){if(window.__pzOpen&&window.__pzOpen())return;   /* the prizes banner on top owns this back press */
+    if(FQ.open)fqClose(true);else if(CMP.open)csClose(true);});
   document.addEventListener('keydown',function(e){
     if(e.key!=='Escape'||(ld&&ld.classList.contains('open'))||(lbEl&&lbEl.classList.contains('on')))return;
     if(FQ.open)fqClose();else if(CMP.open)csClose();});
@@ -4797,7 +4872,7 @@ Array.prototype.forEach.call(
   }
   function blocked(){
     var a=document.activeElement,tg=a&&a.tagName,lbEl2=$('lb'),vr2=$('vrLb');
-    return ld.classList.contains('open')||!!(window.__o9Open&&window.__o9Open())||!!(lbEl2&&lbEl2.classList.contains('on'))||!!(vr2&&vr2.classList.contains('on'))||
+    return root.classList.contains('pz-open')||ld.classList.contains('open')||!!(window.__o9Open&&window.__o9Open())||!!(lbEl2&&lbEl2.classList.contains('on'))||!!(vr2&&vr2.classList.contains('on'))||
       document.body.classList.contains('mm-open')||tg==='INPUT'||tg==='SELECT'||tg==='TEXTAREA';
   }
   /* kind: auto_layout_pick (1.5 s after the pick) or auto_layout_time. Skip = do nothing; busy = wait, re-check every 1 s, drop after 15 s */
@@ -4850,6 +4925,61 @@ Array.prototype.forEach.call(
     },1000);
   }
   if(IS_PREVIEW&&_q.get('promo_open')==='1')setTimeout(function(){openDlg('button',null);},1000);
+})();
+
+/* ============ PROMO (14 Dec 2026, POP-C round 12): the prizes banner ============
+   Opens from the poster thumbnail or "See the prizes" in the price drawer and the quiz result form. The drawer or quiz under it stays open and keeps
+   what was typed. Closes on X, Back to the form, a tap outside the poster and buttons, Esc and the phone's back button (same history pattern as the
+   pop-up above). Esc is taken in a window capture listener so the drawer's, quiz's and pop-up's own Esc handlers never see it. The poster loads on the
+   first open only. Gated by html.promo-on like the rest of the promo, so it never opens after 31 Dec 2026. */
+(function(){
+  var lb=$('pzLb'),root=document.documentElement;
+  if(!lb)return;
+  var img=lb.querySelector('.pz-img'),xb=lb.querySelector('.pz-x'),bk=lb.querySelector('.pz-back');
+  var S={open:false,pushed:false,closing:false,via:'',opener:null,src:'drawer',cta:'thumb'};
+  window.__pzOpen=function(){return S.open;};
+  function focusX(){try{xb.focus({preventScroll:true});}catch(e){}}
+  function openPz(opener){
+    if(S.open||!root.classList.contains('promo-on')||root.classList.contains('clean'))return;
+    S.open=true;S.closing=false;S.opener=opener;
+    var host=opener.closest('.promo-prizes');
+    S.src=host&&host.getAttribute('data-pz-from')==='quiz'?'quiz':'drawer';
+    S.cta=opener.getAttribute('data-pz-cta')||'thumb';
+    if(img&&!img.getAttribute('src'))img.setAttribute('src',img.getAttribute('data-src'));
+    root.classList.add('pz-open');
+    lb.classList.add('on');lb.setAttribute('aria-hidden','false');
+    try{history.pushState({pz:1},'');S.pushed=true;}catch(e){S.pushed=false;}
+    track({event:'promo_prizes_open',trigger_source:S.src,cta_id:S.cta});
+    focusX();
+    setTimeout(function(){if(S.open&&document.activeElement!==xb&&!lb.contains(document.activeElement))focusX();},60);
+  }
+  function finishPz(how){
+    if(!S.open)return;
+    S.open=false;S.pushed=false;S.closing=false;S.via='';
+    lb.classList.remove('on');lb.setAttribute('aria-hidden','true');
+    root.classList.remove('pz-open');
+    track({event:'promo_prizes_close',trigger_source:S.src,close_method:how});
+    var o=S.opener;S.opener=null;
+    if(o&&o.focus){try{o.focus({preventScroll:true});}catch(e){}}
+  }
+  function closePz(how){
+    if(!S.open||S.closing)return;
+    if(S.pushed){S.closing=true;S.via=how;try{history.back();return;}catch(e){S.closing=false;}}   /* popstate finishes the close */
+    finishPz(how);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.promo-prizes [data-pz-cta]'),function(b){
+    b.addEventListener('click',function(e){e.preventDefault();openPz(b);});
+  });
+  xb.addEventListener('click',function(){closePz('x');});
+  bk.addEventListener('click',function(){closePz('back_link');});
+  lb.addEventListener('click',function(e){if(!e.target.closest('.pz-img,.pz-x,.pz-back'))closePz('backdrop');});
+  window.addEventListener('popstate',function(){if(S.open)finishPz(S.via||'back');});
+  window.addEventListener('keydown',function(e){
+    if(!S.open)return;
+    if(e.key==='Escape'){e.preventDefault();e.stopPropagation();closePz('esc');return;}
+    if(e.key==='Tab'){e.preventDefault();var a=document.activeElement;(a===xb?bk:xb).focus();}   /* two stops: X and Back to the form */
+  },true);
+  document.addEventListener('focusin',function(e){if(S.open&&!lb.contains(e.target))focusX();});
 })();
 
 render();
