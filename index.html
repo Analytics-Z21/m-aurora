@@ -2363,6 +2363,7 @@ html.clean .promo-prizes,html.clean .pz-lb{display:none!important}
   html.promo-on #ldSub .sub-s{display:inline}
   html.promo-on #ldSub .sub-l{display:none}
   html.promo-on #ld .ld-sub{margin-bottom:14px}
+  html.promo-on #ld .ld-pair{margin-bottom:10px}
   #ld .promo-prizes{margin:0 0 18px}
 }
 /* the banner */
@@ -2374,7 +2375,7 @@ html.promo-on .pz-lb{display:flex}
 .pz-img{display:block;width:100%;height:auto;aspect-ratio:880/1246;background:#EDE7DA;box-shadow:0 24px 60px rgba(0,0,0,.5)}
 .pz-img:not([src]){visibility:hidden}
 .pz-x{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;background:rgba(11,16,42,.72);color:#fff;display:flex;align-items:center;justify-content:center;touch-action:manipulation}
-.pz-back{display:block;box-sizing:border-box;width:100%;height:48px;margin-top:16px;padding:0 16px;border:1.5px solid rgba(254,252,247,.7);border-radius:0;background:transparent;color:#fff;font:700 15px/1 var(--fb);touch-action:manipulation}
+.pz-back{display:block;box-sizing:border-box;width:100%;height:48px;margin-top:16px;padding:0 16px;border:1.5px solid rgba(254,252,247,.7);border-radius:0;background:#151B3B;color:#fff;font:700 15px/1 var(--fb);touch-action:manipulation}   /* solid: the drawer's orange button sits behind it on phones */
 .pz-x:focus-visible,.pz-back:focus-visible{outline:2px solid #fff;outline-offset:3px}
 @media(min-width:1024px){
   .pz-lb{padding-top:30px}
@@ -3963,7 +3964,7 @@ Array.prototype.forEach.call(document.querySelectorAll('.more-wrap'),function(w)
 var ld=$('ld'),ldBack=$('ldBackdrop'),lastFocus=null;
 function ldSub(unit){return 'We will WhatsApp you the '+(unit?unit+' floor plan':'floor plans')+', pricing after rebates and current availability. No obligation.';}
 /* 14 Dec 2026 (POP-C round 12): phones show the short sub line so the whole button sits on the first screen; #ldSub holds both, CSS picks one */
-function ldSubShort(unit){return "We'll WhatsApp you the "+(unit?unit+' price list and floor plan':'price list and floor plans')+'. No obligation.';}
+function ldSubShort(unit){return unit?"We'll WhatsApp it to you. No obligation.":"We'll WhatsApp you the price list and floor plans. No obligation.";}   /* with a unit the title and plan tag already name it: one line keeps the button on screen */
 function setLdSub(l,sh){var e=$('ldSub'),a=e.querySelector('.sub-l'),b=e.querySelector('.sub-s');if(a)a.textContent=l;if(b)b.textContent=sh;}
 function openLead(e){
   if(e)e.preventDefault();
@@ -3977,7 +3978,7 @@ function openLead(e){
   pair.innerHTML=ids.map(function(k){return '<span><img src="_plan-'+k+'.jpg" alt="" width="36" height="40">Type '+k+'</span>';}).join('');pair.hidden=!ids.length;
   if(units.length===2){
     title.textContent='Comparing '+units[0]+' and '+units[1]+'?';
-    setLdSub('We will WhatsApp you both prices after rebates, which units are still open, and help you decide. No obligation.',"We'll WhatsApp you both prices and help you decide. No obligation.");
+    setLdSub('We will WhatsApp you both prices after rebates, which units are still open, and help you decide. No obligation.',"We'll WhatsApp both prices. No obligation.");
     btn.textContent='Get Type '+ids[0]+' & '+ids[1]+' pricing';
   }else{
     title.textContent=units.length?'Get the '+units[0]+' price list':'Get your price list';
