@@ -3347,6 +3347,12 @@ function track(p){try{
   window.dataLayer.push(p);
   if(typeof window.gtag==='function') window.gtag('event',n,params);
 }catch(e){}}
+/* PROMO (15 Dec 2026): the parts of the book-and-win offer this visitor opened this session, in order: popup_auto (the pop-up
+   opened by itself), popup_button (the side tab tapped), prizes (See the prizes in the price drawer or quiz form). Sent with
+   every lead (n8n promo_touch, GA4 generate_lead and lead_confirmed), so a price-form lead after the offer is counted too. */
+function promoTouch(t){try{var v=(sessionStorage.getItem('z21_promo_touch')||'').split(',').filter(Boolean);
+  if(t&&v.indexOf(t)<0){v.push(t);sessionStorage.setItem('z21_promo_touch',v.join(','));}return v.join(',');}catch(e){return '';}}
+window.promoTouch=promoTouch;
 
 /* n8n parallel capture (Phase 1 safety net, mirrors MGM). Failure here must
    never block the Salesforce submission. Returns the submission_id or null. */
@@ -3364,6 +3370,7 @@ function captureDiagnostic(form,formId){
     fd.forEach(function(v,k){fields[k]=v;});
     var ds=form.dataset||{};
     if(ds.leadUnit)fields.unit_interest=ds.leadUnit;if(ds.leadCta)fields.lead_cta=ds.leadCta;if(ds.leadFinder)fields.finder_answers=ds.leadFinder;
+    var pt=promoTouch();if(pt)fields.promo_touch=pt;
     var q=new URLSearchParams(location.search);
     ['utm_source','utm_medium','utm_campaign','utm_term','utm_content'].forEach(function(k){
       if(q.get(k))fields[k]=q.get(k);});
@@ -4149,12 +4156,13 @@ Array.prototype.forEach.call(document.querySelectorAll('.js-form'),function(form
       form_name:'M Aurora ver2 - '+fid,
       lead_source:leadSrc,
       unit_interest:unitInterest,
+      promo_touch:promoTouch()||'none',
       experiment_arm:armValue(),
       submission_id:sid});
     /* 5 Nov 2026: hand the lead's source to thank-you.html (same tab, same origin after the Salesforce retURL), so
        lead_confirmed, the navigation-proof count, carries lead_source / form_name / unit_interest too. */
     try{sessionStorage.setItem('z21_lead',JSON.stringify({lead_source:leadSrc,form_name:'M Aurora ver2 - '+fid,
-      unit_interest:unitInterest,submission_id:sid||'',t:Date.now()}));}catch(eS){}
+      unit_interest:unitInterest,promo_touch:promoTouch()||'none',submission_id:sid||'',t:Date.now()}));}catch(eS){}
     var btn=form.querySelector('button[type="submit"]');
     if(btn){btn.disabled=true;btn.textContent='Sending...';}
     return true;
@@ -4760,7 +4768,7 @@ Array.prototype.forEach.call(
   /* ---- open and close ---- */
   function openDlg(kind,opener){
     if(S.open)return;
-    S.open=true;S.kind=kind;S.opener=opener||null;S.seen=true;ssSet('z21_promo_seen','1');
+    S.open=true;S.kind=kind;S.opener=opener||null;S.seen=true;ssSet('z21_promo_seen','1');promoTouch(kind==='button'?'popup_button':'popup_auto');
     var unit=unitNow();
     setLeadFields(pform,unit,kind==='button'?'promo_button':'promo_auto',null);
     loadImg();
@@ -4949,7 +4957,7 @@ Array.prototype.forEach.call(
     S.open=true;S.closing=false;S.opener=opener;
     var host=opener.closest('.promo-prizes');
     S.src=host&&host.getAttribute('data-pz-from')==='quiz'?'quiz':'drawer';
-    S.cta=opener.getAttribute('data-pz-cta')||'thumb';
+    S.cta=opener.getAttribute('data-pz-cta')||'thumb';promoTouch('prizes');
     if(img&&!img.getAttribute('src'))img.setAttribute('src',img.getAttribute('data-src'));
     root.classList.add('pz-open');
     lb.classList.add('on');lb.setAttribute('aria-hidden','false');

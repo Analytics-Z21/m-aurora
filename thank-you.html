@@ -187,7 +187,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   if(lead&&lead.t&&Date.now()-lead.t>1800000) lead=null;
   var dl={ event:'lead_confirmed', lead_type:'form_submission', experiment_arm:arm };
   if(lead){
-    ['lead_source','form_name','unit_interest','submission_id'].forEach(function(k){
+    ['lead_source','form_name','unit_interest','promo_touch','submission_id'].forEach(function(k){
       if(lead[k]){ params[k]=lead[k]; dl[k]=lead[k]; } });
   } else { params.lead_source='unknown'; dl.lead_source='unknown'; }
   try{
